@@ -1,0 +1,3 @@
+monitoring/configure.sh text eol=lf
+grafana/configure.sh text eol=lf
+scripts/disk-drill.sh text eol=lf

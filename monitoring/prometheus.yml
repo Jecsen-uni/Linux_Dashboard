@@ -1,0 +1,29 @@
+global:
+  scrape_interval: 15s
+  scrape_timeout: 10s
+
+scrape_configs:
+  - job_name: linux-hosts
+    static_configs:
+      - targets: ['127.0.0.1:9100']
+        labels:
+          instance: vpn-lab-gateway
+      - targets: ['10.77.20.10:9100']
+        labels:
+          instance: vpn-lab-services
+
+  - job_name: checkout-http
+    metrics_path: /probe
+    params:
+      module: [checkout_health]
+    static_configs:
+      - targets: ['http://10.77.20.10:8080/healthz']
+        labels:
+          instance: pos-checkout
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: endpoint
+      - target_label: __address__
+        replacement: '127.0.0.1:9115'

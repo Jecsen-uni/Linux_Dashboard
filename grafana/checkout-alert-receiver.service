@@ -1,0 +1,13 @@
+[Unit]
+Description=Local Grafana lab alert receiver
+
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/lib/checkout-monitoring/alert-receiver.py
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
